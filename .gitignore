@@ -1,0 +1,17 @@
+node_modules/
+.forge/
+.idea/
+.vscode/
+AGENTS.md
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+
+modules:
+  jira:issuePanel:
+    - key: security-triage-panel
+      resource: security-triage-ui
+      resolver:
+        function: resolver-2
+      title: Security Triage
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  function:
+    - key: resolver-2
+      handler: security-triage-panel.handler
+
+resources:
+  - key: security-triage-ui
+    path: static/security-triage-panel/build
+
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/a1e80007-6b16-48dc-8dc8-bbe9c4d2f320
+
+permissions:
+  scopes:
+    - read:jira-work

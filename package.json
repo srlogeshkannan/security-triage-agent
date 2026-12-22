@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "build": "npm --prefix static/security-triage-panel run build",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/resolver": "^2.0.0"
+  },
+  "devDependencies": {}
+}
