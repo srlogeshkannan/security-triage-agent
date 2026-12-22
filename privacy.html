@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Triage Agent Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-page: #f7f8f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f2f4;
+      --border: #dcdfe4;
+      --text-primary: #172b4d;
+      --text-secondary: #44546f;
+      --text-muted: #626f86;
+      --accent: #0c66e4;
+      --accent-hover: #0055cc;
+      --accent-bg: #e9f2ff;
+      --accent-border: #cce0ff;
+      --code-bg: #f1f2f4;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #161a1d;
+        --bg-card: #1d2125;
+        --bg-subtle: #22272b;
+        --border: #38414a;
+        --text-primary: #dee4ea;
+        --text-secondary: #b6c2cf;
+        --text-muted: #8c9bab;
+        --accent: #579dff;
+        --accent-hover: #85b8ff;
+        --accent-bg: #1c2b41;
+        --accent-border: #2c4a70;
+        --code-bg: #2c333a;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    .site-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-links a[aria-current="page"] {
+      color: var(--accent);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .effective-date {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 28px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0 0 12px;
+      padding-left: 22px;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .summary-box {
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .site-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 16px 12px 40px;
+      }
+
+      .site-header,
+      .card {
+        padding: 18px 16px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <nav class="top-nav" aria-label="Page navigation">
+        <span class="brand">Security Triage Agent</span>
+        <div class="nav-links">
+          <a href="./support.html">Support</a>
+          <a href="./privacy.html" aria-current="page">Privacy Policy</a>
+          <a href="https://github.com/srlogeshkannan/security-triage-agent/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+        </div>
+      </nav>
+      <h1>Security Triage Agent Privacy Policy</h1>
+      <p class="subtitle">
+        How Security Triage Agent accesses, processes, transmits, and retains Jira data. Published by an independent developer.
+      </p>
+      <div class="effective-date">Last updated: December 22, 2026</div>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">1. Overview &amp; Developer Identity</h2>
+        <p>
+          Security Triage Agent is an Atlassian Forge application for Jira Cloud created and maintained by an <strong>independent developer</strong>. This policy describes how the application handles data based on its implemented Forge manifest, backend resolver, and Custom UI frontend.
+        </p>
+        <div class="summary-box">
+          <strong>Key architecture facts:</strong> The app requests only the read-only Jira scope <code>read:jira-work</code>, runs its rule-based classifier inside Atlassian Forge without external AI APIs or external egress permissions, and does not write issue data to Forge storage or an external database.
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="access-heading">
+        <h2 id="access-heading">2. Information the App Accesses and Why</h2>
+        <p>
+          When you open a Jira issue with the <strong>Security Triage</strong> panel active (or click <strong>Re-analyse</strong>), the app accesses only the data needed to classify that issue:
+        </p>
+        <ul>
+          <li><strong>Jira host context (frontend):</strong> Via Atlassian's Forge Bridge (<code>view.getContext()</code> and <code>JIRA_ISSUE_CHANGED</code> events), the Custom UI frontend reads the current Jira issue key or numeric issue ID and Jira color-mode preference so the panel displays and refreshes triage for the currently opened issue.</li>
+          <li><strong>Jira issue fields (backend):</strong> Using Jira Cloud REST API v3 (<code>/rest/api/3/issue/{issueIdOrKey}?fields=summary,description,status,priority</code>) under the <code>read:jira-work</code> scope, the backend resolver retrieves the issue's <code>key</code>, <code>summary</code>, <code>description</code>, <code>status.name</code>, and <code>priority.name</code>.</li>
+          <li><strong>User-entered content considerations:</strong> Because Jira <code>summary</code> and <code>description</code> fields are free-form text (including plain text, Atlassian Document Format text, link cards, status labels, or user mentions if present in the description), those fields may contain personal data or confidential details if users include them in the Jira issue.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="processing-heading">
+        <h2 id="processing-heading">3. Processing, Storage, Transmission, and Retention</h2>
+        <ul>
+          <li><strong>In-memory rule-based processing:</strong> The Forge backend function extracts text from the issue's <code>summary</code> and <code>description</code> and evaluates it with deterministic JavaScript keyword and pattern rules to return classification, urgency, matched indicator labels, an explanation, and recommended actions to your browser panel.</li>
+          <li><strong>No application database or persistent storage:</strong> The app does not use Forge Storage (Key-Value Store, Forge SQL, or Custom Entities), Jira entity properties, browser cookies, <code>localStorage</code>, or <code>sessionStorage</code> to store Jira issue data. Analysis results exist in your browser tab's React memory only while the panel is open and are cleared when switching issues or closing the tab.</li>
+          <li><strong>Transmission:</strong> Data is transmitted between your browser, Atlassian Jira Cloud, and Atlassian Forge infrastructure. The app manifest declares no external egress permissions (<code>permissions.external</code> is not used), and the app does not transmit Jira issue content to external third-party servers, advertising networks, analytics services, or external AI providers.</li>
+          <li><strong>Operational error logging and retention:</strong> The backend resolver logs operational error diagnostics via <code>console.error</code> (for example, missing or invalid issue identifier errors, Jira HTTP status codes such as <code>403</code>, <code>404</code>, or <code>429</code>, or request/JSON parse error messages). The application code does not log issue summaries or descriptions. These operational logs and platform execution telemetry are processed and retained by Atlassian Forge according to Atlassian's platform logging and retention policies.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="platform-heading">
+        <h2 id="platform-heading">4. Atlassian Forge, Jira Cloud, and Platform Assets</h2>
+        <p>
+          Security Triage Agent executes on infrastructure operated by Atlassian:
+        </p>
+        <ul>
+          <li><strong>Atlassian Jira Cloud &amp; Forge runtime:</strong> Issue retrieval and serverless classification run inside Atlassian's Forge platform using Jira Cloud REST APIs.</li>
+          <li><strong>Atlassian Forge CDN &amp; module icon:</strong> The Custom UI iframe and Forge bridge scripts load from Atlassian's Forge CDN (<code>*.cdn.prod.atlassian-dev.net</code>), and the issue panel configuration references Atlassian's hosted SVG panel icon URL (<code>developer.atlassian.com</code>).</li>
+          <li><strong>No other third-party processors:</strong> Apart from Atlassian's Forge and Jira Cloud services, the application does not integrate with external third-party SaaS APIs, external LLM/AI providers, or third-party analytics SDKs.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="security-heading">
+        <h2 id="security-heading">5. Data Security</h2>
+        <ul>
+          <li><strong>Least-privilege permissions:</strong> The app requests only the read-only <code>read:jira-work</code> scope.</li>
+          <li><strong>User-scoped authorization:</strong> Backend Jira REST requests use <code>api.asUser().requestJira(...)</code> so Jira enforces the viewing user's own project and issue permissions on every request.</li>
+          <li><strong>Input validation:</strong> Issue keys and IDs are validated against an expected Jira identifier pattern before calling Jira REST endpoints.</li>
+          <li><strong>No external egress:</strong> Issue data stays within Atlassian Forge and Jira Cloud rather than being sent to external developer-operated servers.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="choices-heading">
+        <h2 id="choices-heading">6. User &amp; Administrator Choices</h2>
+        <ul>
+          <li><strong>Jira access controls:</strong> Access to issue data through the app is governed by each user's existing Jira permissions. Users without permission to view an issue cannot analyse it through the panel.</li>
+          <li><strong>Uninstalling or revoking access:</strong> Jira site administrators can disable or uninstall Security Triage Agent at any time through Jira Cloud's app management settings, which immediately stops the app from accessing Jira issues on that site.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">7. Contact &amp; Policy Updates</h2>
+        <p>
+          If you have privacy questions, wish to report a data-handling concern, or need support, please contact the independent developer by opening an issue on the project's GitHub repository:
+          <a href="https://github.com/srlogeshkannan/security-triage-agent/issues" target="_blank" rel="noopener noreferrer">https://github.com/srlogeshkannan/security-triage-agent/issues</a>.
+        </p>
+        <p>
+          When reporting a concern on GitHub Issues, please do not post confidential secrets, credentials, or sensitive Jira issue text in public issue comments.
+        </p>
+        <p>
+          This Privacy Policy may be updated when the application's features, permissions, or Forge runtime behavior change. Updates will be reflected in this document with a revised "Last updated" date.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Security Triage Agent &middot; Independent Developer &middot;
+        <a href="./support.html">Support</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

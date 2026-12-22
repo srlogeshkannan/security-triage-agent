@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Triage Agent Support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-page: #f7f8f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f2f4;
+      --border: #dcdfe4;
+      --text-primary: #172b4d;
+      --text-secondary: #44546f;
+      --text-muted: #626f86;
+      --accent: #0c66e4;
+      --accent-hover: #0055cc;
+      --accent-bg: #e9f2ff;
+      --accent-border: #cce0ff;
+      --warn-bg: #fff7d6;
+      --warn-border: #f5cd47;
+      --warn-text: #7f5f01;
+      --code-bg: #f1f2f4;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #161a1d;
+        --bg-card: #1d2125;
+        --bg-subtle: #22272b;
+        --border: #38414a;
+        --text-primary: #dee4ea;
+        --text-secondary: #b6c2cf;
+        --text-muted: #8c9bab;
+        --accent: #579dff;
+        --accent-hover: #85b8ff;
+        --accent-bg: #1c2b41;
+        --accent-border: #2c4a70;
+        --warn-bg: #332e1b;
+        --warn-border: #7f5f01;
+        --warn-text: #f5cd47;
+        --code-bg: #2c333a;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    .site-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-links a[aria-current="page"] {
+      color: var(--accent);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 28px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    h3 {
+      margin: 18px 0 6px;
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul, ol {
+      margin: 0 0 12px;
+      padding-left: 22px;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .callout {
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .cta-button {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 6px;
+    }
+
+    .cta-button:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .site-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 16px 12px 40px;
+      }
+
+      .site-header,
+      .card {
+        padding: 18px 16px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <nav class="top-nav" aria-label="Page navigation">
+        <span class="brand">Security Triage Agent</span>
+        <div class="nav-links">
+          <a href="./support.html" aria-current="page">Support</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="https://github.com/srlogeshkannan/security-triage-agent/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+        </div>
+      </nav>
+      <h1>Security Triage Agent Support</h1>
+      <p class="subtitle">
+        Help, troubleshooting, and issue reporting for the Security Triage Agent Jira Forge app, maintained by an independent developer.
+      </p>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="about-heading">
+        <h2 id="about-heading">What the App Does</h2>
+        <p>
+          Security Triage Agent is an Atlassian Forge Custom UI app that adds a <strong>Security Triage</strong> panel to Jira Cloud issues. When you open an issue, the app inspects its summary and description using a free, deterministic, rule-based classifier inside Forge to help teams spot potential security concerns quickly.
+        </p>
+        <ul>
+          <li>Displays the active Jira issue key, summary, status, and priority.</li>
+          <li>Indicates whether the issue appears security-related and assigns an urgency tier (<code>Critical</code>, <code>High</code>, <code>Medium</code>, or <code>Low</code>).</li>
+          <li>Lists matched security indicator categories, an explanation of the classification, and practical next-step recommendations.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="troubleshooting-heading">
+        <h2 id="troubleshooting-heading">Troubleshooting Guide</h2>
+
+        <h3>1. The Security Triage panel loads indefinitely or shows a blank skeleton</h3>
+        <ul>
+          <li><strong>Check browser DNS / network filtering:</strong> Forge Custom UI panels load their isolated iframe and bridge scripts from Atlassian's Forge CDN (<code>*.cdn.prod.atlassian-dev.net</code>). If a corporate proxy, VPN, ad-blocker, or ISP DNS resolver blocks or refuses queries for <code>*.cdn.prod.atlassian-dev.net</code>, Jira cannot load the panel frame.</li>
+          <li><strong>Enable Secure DNS or allowlist Forge CDN:</strong> Allowlist <code>*.cdn.prod.atlassian-dev.net</code> on your network, or enable Secure DNS (DNS-over-HTTPS) in your browser settings, then perform a hard refresh (<code>Ctrl+Shift+R</code> / <code>Cmd+Shift+R</code>).</li>
+          <li><strong>Verify Forge Custom UI bridge availability:</strong> If the panel reports <code>Forge Custom UI bridge (globalThis.__bridge) is unavailable</code>, open the issue directly inside Jira Cloud rather than an external URL, and disable extensions that block iframe scripts.</li>
+        </ul>
+
+        <h3>2. Permission or "Security triage unavailable" analysis errors</h3>
+        <ul>
+          <li><strong>HTTP 403 (Permission denied):</strong> The app queries Jira using your own user permissions (<code>.asUser()</code>) with the <code>read:jira-work</code> scope. Confirm you have permission to browse the current Jira project and issue, then click <strong>Retry analysis</strong>.</li>
+          <li><strong>HTTP 401 (Authentication error):</strong> Reload your Jira Cloud browser tab to refresh your Atlassian session.</li>
+          <li><strong>HTTP 404 (Issue not found):</strong> Verify the issue still exists and has not been deleted or moved to a restricted project.</li>
+          <li><strong>HTTP 429 (Rate limit) or timeout:</strong> Wait a few seconds and click <strong>Retry analysis</strong> or <strong>Re-analyse</strong>.</li>
+        </ul>
+
+        <h3>3. Panel displays an older issue after switching Jira issues</h3>
+        <ul>
+          <li>When navigating rapidly inside Jira's single-page interface, wait a moment for the host context to sync or click <strong>Re-analyse</strong> inside the Security Triage panel to refresh against the currently opened issue.</li>
+          <li>If stale results persist, hard-refresh the Jira issue page and report the Jira view type (board modal, backlog split view, or full issue page) on GitHub Issues.</li>
+        </ul>
+
+        <h3>4. Unexpected classification or urgency level</h3>
+        <ul>
+          <li>The classifier is deterministic and rule-based (not an external AI service). It inspects English text in the issue <code>summary</code> and <code>description</code> fields.</li>
+          <li>Issues with empty descriptions, non-English text, or generic wording without risk context may default to <code>Low</code> / <code>Not Security-Related</code>.</li>
+          <li>Negated or test-fixture phrasing (for example, <code>false positive</code>, <code>not vulnerable</code>, or <code>documentation only</code>) intentionally downgrades severity unless active exploitation indicators are also present.</li>
+        </ul>
+
+        <div class="callout callout-warn">
+          <strong>Advisory notice:</strong> Security Triage Agent assists with initial triage and does not replace a manual security review or formal incident response process.
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact &amp; Bug Reports</h2>
+        <p>
+          Security Triage Agent is developed and maintained by an <strong>independent developer</strong>. Support requests, bug reports, and feature suggestions are handled publicly through GitHub Issues.
+        </p>
+        <p>When opening a bug report, please avoid pasting confidential secrets or private customer data—include non-sensitive reproduction steps, browser/Jira view details, and the displayed error message instead.</p>
+        <a
+          class="cta-button"
+          href="https://github.com/srlogeshkannan/security-triage-agent/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open a Support Issue on GitHub
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Security Triage Agent &middot; Independent Developer &middot;
+        <a href="./privacy.html">Privacy Policy</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
